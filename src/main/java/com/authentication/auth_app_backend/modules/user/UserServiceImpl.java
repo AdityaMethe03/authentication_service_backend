@@ -286,6 +286,7 @@ public class UserServiceImpl implements UserService {
   }
 
   @Override
+  @Transactional
   public UserResponseDto updateUserPassword(UserPasswordDto userDto, String userId) {
     String tenantId = TenantContext.getTenantId();
     User existingUser =
@@ -306,6 +307,10 @@ public class UserServiceImpl implements UserService {
     existingUser.setUpdatedAt(new Date());
 
     User user = userRepository.save(existingUser);
+    var activeRefreshTokens =
+        refreshTokenRepository.findByTenantIdAndUserIdAndRevokedFalse(tenantId, userId);
+    activeRefreshTokens.forEach(token -> token.setRevoked(true));
+    refreshTokenRepository.saveAll(activeRefreshTokens);
     return userResponseMapper.toResponse(user);
   }
 
