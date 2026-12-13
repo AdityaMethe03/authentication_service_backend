@@ -114,7 +114,7 @@ public class TenantServiceImpl implements TenantService {
     Tenant tenant =
         tenantRepository
             .findByTenantCodeIgnoreCase(tenantCode)
-            .orElseThrow(() -> new ResourceNotFoundException("Tenant was not found."));
+            .orElseThrow(() -> new ResourceNotFoundException("Tenant not found."));
     if (TenantContext.SYSTEM_TENANT_ID.equals(tenant.getTenantCode())) {
       throw new AccessDeniedException("The SYSTEM tenant cannot be changed.");
     }

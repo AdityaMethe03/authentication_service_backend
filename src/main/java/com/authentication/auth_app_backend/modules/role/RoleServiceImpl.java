@@ -72,7 +72,7 @@ public class RoleServiceImpl implements RoleService {
     Role existingRole =
         roleRepository
             .findByTenantIdAndId(tenantId, roleId)
-            .orElseThrow(() -> new ResourceNotFoundException("Role not found with given id"));
+            .orElseThrow(() -> new ResourceNotFoundException("Role not found."));
 
     if (UserRole.SYS_ADMIN.name().equalsIgnoreCase(existingRole.getIdentifier())
         && !TenantContext.isPlatformAdmin()) {
@@ -118,7 +118,7 @@ public class RoleServiceImpl implements RoleService {
     Role role =
         roleRepository
             .findByTenantIdAndId(tenantId, roleId)
-            .orElseThrow(() -> new ResourceNotFoundException("Role not found with given id"));
+            .orElseThrow(() -> new ResourceNotFoundException("Role not found."));
 
     validateSudoAdminRoleScope(tenantId, role.getIdentifier());
 
@@ -140,7 +140,7 @@ public class RoleServiceImpl implements RoleService {
     Role role =
         roleRepository
             .findByTenantIdAndId(tenantId, roleId)
-            .orElseThrow(() -> new ResourceNotFoundException("Role not found with given id"));
+            .orElseThrow(() -> new ResourceNotFoundException("Role not found."));
     return modelMapper.map(role, RoleDto.class);
   }
 
@@ -153,7 +153,7 @@ public class RoleServiceImpl implements RoleService {
     var tenant =
         tenantRepository
             .findByTenantCodeIgnoreCase(requestedTenantId.trim())
-            .orElseThrow(() -> new ResourceNotFoundException("Tenant was not found."));
+            .orElseThrow(() -> new ResourceNotFoundException("Tenant not found."));
     String tenantId = tenant.getTenantCode();
     String authenticatedTenantId = TenantContext.getAuthenticatedTenantId();
     if (!TenantContext.isPlatformAdmin() && !tenantId.equalsIgnoreCase(authenticatedTenantId)) {
@@ -172,7 +172,7 @@ public class RoleServiceImpl implements RoleService {
     Role existingRole =
         roleRepository
             .findByTenantIdAndId(tenantId, roleId)
-            .orElseThrow(() -> new ResourceNotFoundException("Role not found with given id"));
+            .orElseThrow(() -> new ResourceNotFoundException("Role not found."));
 
     validateSudoAdminRoleScope(tenantId, existingRole.getIdentifier());
 

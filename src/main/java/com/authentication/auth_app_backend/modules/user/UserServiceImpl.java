@@ -40,7 +40,7 @@ public class UserServiceImpl implements UserService {
     var tenant =
         tenantRepository
             .findByTenantCodeIgnoreCase(tenantId)
-            .orElseThrow(() -> new ResourceNotFoundException("Tenant was not found."));
+            .orElseThrow(() -> new ResourceNotFoundException("Tenant not found."));
     if (tenant.getStatus() != TenantStatusEnum.ACTIVE) {
       throw new AccessDeniedException("Users cannot be managed in an inactive tenant.");
     }
@@ -118,8 +118,7 @@ public class UserServiceImpl implements UserService {
     User user =
         userRepository
             .findByTenantIdAndEmail(tenantId, email.trim().toLowerCase())
-            .orElseThrow(
-                () -> new ResourceNotFoundException("User with given email does not exist."));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found."));
     return userResponseMapper.toResponse(user);
   }
 
@@ -129,7 +128,7 @@ public class UserServiceImpl implements UserService {
     User existingUser =
         userRepository
             .findByTenantIdAndId(tenantId, userId)
-            .orElseThrow(() -> new ResourceNotFoundException("User with given id does not exist."));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found."));
     if (existingUser.getRoles() != null
         && existingUser.getRoles().contains(UserRole.SUDO_ADMIN.name())) {
       throw new AccessDeniedException("The platform administrator account cannot be changed here.");
@@ -161,7 +160,7 @@ public class UserServiceImpl implements UserService {
     User existingUser =
         userRepository
             .findByTenantIdAndId(tenantId, userId)
-            .orElseThrow(() -> new ResourceNotFoundException("User with given id does not exist."));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found."));
 
     if (existingUser.getRoles() != null
         && existingUser.getRoles().contains(UserRole.SUDO_ADMIN.name())) {
@@ -214,7 +213,7 @@ public class UserServiceImpl implements UserService {
     User user =
         userRepository
             .findByTenantIdAndId(tenantId, userId)
-            .orElseThrow(() -> new ResourceNotFoundException("User with given id does not exist."));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found."));
     if (user.getRoles() != null && user.getRoles().contains(UserRole.SUDO_ADMIN.name())) {
       throw new AccessDeniedException("The platform administrator account cannot be deleted.");
     }
@@ -237,7 +236,7 @@ public class UserServiceImpl implements UserService {
     User user =
         userRepository
             .findByTenantIdAndId(tenantId, userId)
-            .orElseThrow(() -> new ResourceNotFoundException("User with given id does not exist."));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found."));
     return userResponseMapper.toResponse(user);
   }
 
@@ -262,7 +261,7 @@ public class UserServiceImpl implements UserService {
     var tenant =
         tenantRepository
             .findByTenantCodeIgnoreCase(requestedTenantId.trim())
-            .orElseThrow(() -> new ResourceNotFoundException("Tenant was not found."));
+            .orElseThrow(() -> new ResourceNotFoundException("Tenant not found."));
     String authenticatedTenantId = TenantContext.getAuthenticatedTenantId();
     if (!TenantContext.isPlatformAdmin()
         && !tenant.getTenantCode().equalsIgnoreCase(authenticatedTenantId)) {
@@ -277,7 +276,7 @@ public class UserServiceImpl implements UserService {
     User existingUser =
         userRepository
             .findByTenantIdAndId(tenantId, userId)
-            .orElseThrow(() -> new ResourceNotFoundException("User with given id does not exist."));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found."));
     existingUser.setName(userDto.getName());
     existingUser.setImage(userDto.getImage());
     existingUser.setUpdatedAt(new Date());
@@ -292,7 +291,7 @@ public class UserServiceImpl implements UserService {
     User existingUser =
         userRepository
             .findByTenantIdAndId(tenantId, userId)
-            .orElseThrow(() -> new ResourceNotFoundException("User with given id does not exist."));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found."));
     if (userDto.getOldPassword().isBlank() || userDto.getOldPassword().isEmpty()) {
       throw new IllegalArgumentException("Password is required");
     }
@@ -317,7 +316,7 @@ public class UserServiceImpl implements UserService {
     User existingUser =
         userRepository
             .findByTenantIdAndId(tenantId, userId)
-            .orElseThrow(() -> new ResourceNotFoundException("User with given id does not exist."));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found."));
     existingUser.setStatus(userStatusUpdateDto.getStatus());
     existingUser.setUpdatedAt(new Date());
 
@@ -358,7 +357,7 @@ public class UserServiceImpl implements UserService {
     Role role =
         roleRepository
             .findByTenantIdAndIdentifier(tenantId, UserRole.ADMIN.name())
-            .orElseThrow(() -> new ResourceNotFoundException("Admin role does not exist."));
+            .orElseThrow(() -> new ResourceNotFoundException("Admin role not found."));
 
     User user = modelMapper.map(userDto, User.class);
     user.setTenantId(tenantId);

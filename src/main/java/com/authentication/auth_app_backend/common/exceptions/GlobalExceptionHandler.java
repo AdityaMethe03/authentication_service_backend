@@ -54,7 +54,7 @@ public class GlobalExceptionHandler {
     return respond(
         HttpStatus.NOT_FOUND,
         "RESOURCE_NOT_FOUND",
-        "The requested resource was not found.",
+        safeMessage(exception, "The requested resource was not found."),
         request.getRequestURI());
   }
 
