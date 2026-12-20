@@ -59,6 +59,7 @@ public class TenantServiceImpl implements TenantService {
             .id(UUID.randomUUID().toString())
             .tenantCode(tenantCode)
             .name(registration.getName().trim())
+            .applicationName(registration.getApplicationName().trim())
             .contactPerson(registration.getContactPerson().trim())
             .contactEmail(registration.getContactEmail().trim().toLowerCase())
             .contactNumber(registration.getContactNumber().trim())
@@ -73,6 +74,7 @@ public class TenantServiceImpl implements TenantService {
         .id(tenant.getId())
         .tenantCode(tenant.getTenantCode())
         .name(tenant.getName())
+        .applicationName(tenant.getApplicationName())
         .contactPerson(tenant.getContactPerson())
         .contactEmail(tenant.getContactEmail())
         .contactNumber(tenant.getContactNumber())
@@ -95,6 +97,7 @@ public class TenantServiceImpl implements TenantService {
                     .id(tenant.getId())
                     .tenantCode(tenant.getTenantCode())
                     .name(tenant.getName())
+                    .applicationName(tenant.getApplicationName())
                     .contactPerson(tenant.getContactPerson())
                     .contactEmail(tenant.getContactEmail())
                     .contactNumber(tenant.getContactNumber())
@@ -102,6 +105,17 @@ public class TenantServiceImpl implements TenantService {
                     .createdAt(tenant.getCreatedAt())
                     .build())
         .toList();
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public TenantResponseDto getCurrentTenant() {
+    String tenantCode = TenantContext.getTenantId();
+    Tenant tenant =
+        tenantRepository
+            .findByTenantCodeIgnoreCase(tenantCode)
+            .orElseThrow(() -> new ResourceNotFoundException("Tenant not found."));
+    return toResponse(tenant);
   }
 
   @Override
@@ -119,12 +133,18 @@ public class TenantServiceImpl implements TenantService {
       throw new AccessDeniedException("The SYSTEM tenant cannot be changed.");
     }
     tenant.setName(update.getName().trim());
+    tenant.setApplicationName(update.getApplicationName().trim());
     tenant.setStatus(update.getStatus());
     tenantRepository.save(tenant);
+    return toResponse(tenant);
+  }
+
+  private TenantResponseDto toResponse(Tenant tenant) {
     return TenantResponseDto.builder()
         .id(tenant.getId())
         .tenantCode(tenant.getTenantCode())
         .name(tenant.getName())
+        .applicationName(tenant.getApplicationName())
         .contactPerson(tenant.getContactPerson())
         .contactEmail(tenant.getContactEmail())
         .contactNumber(tenant.getContactNumber())

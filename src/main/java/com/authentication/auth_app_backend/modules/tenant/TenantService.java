@@ -10,4 +10,6 @@ public interface TenantService {
   TenantResponseDto updateTenant(TenantUpdateDto update, String tenantCode);
 
   Iterable<TenantResponseDto> getAllTenants();
+
+  TenantResponseDto getCurrentTenant();
 }

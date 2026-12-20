@@ -34,6 +34,11 @@ public class TenantController {
     return ResponseEntity.ok(tenantService.getAllTenants());
   }
 
+  @GetMapping("/current")
+  public ResponseEntity<TenantResponseDto> getCurrentTenant() {
+    return ResponseEntity.ok(tenantService.getCurrentTenant());
+  }
+
   @PutMapping("/update/{tenantCode}")
   @PreAuthorize("hasAuthority('TENANT:UPDATE')")
   public ResponseEntity<TenantResponseDto> updateTenant(

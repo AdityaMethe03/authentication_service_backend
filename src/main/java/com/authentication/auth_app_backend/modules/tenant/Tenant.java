@@ -16,6 +16,7 @@ public class Tenant {
   @Id private String id;
   private String tenantCode;
   private String name;
+  private String applicationName;
   private String contactPerson;
   private String contactEmail;
   private String contactNumber;

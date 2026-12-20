@@ -10,5 +10,6 @@ import lombok.Setter;
 @Setter
 public class TenantUpdateDto {
   @NotBlank private String name;
+  @NotBlank private String applicationName;
   @NotNull private TenantStatusEnum status;
 }
